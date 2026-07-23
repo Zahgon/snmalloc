@@ -25,39 +25,31 @@ namespace
      * Constructor, takes a `flags` parameter from one of the `*allocx()`
      * JEMalloc APIs.
      */
-    constexpr JEMallocFlags(int flags) : flags(flags) {}
+    constexpr JEMallocFlags(int flags) : flags(flags) { }
 
     /**
      * Jemalloc's *allocx APIs store the alignment in the low 6 bits of the
      * flags, allowing any alignment up to 2^63.
      */
     constexpr int log2align()
-    {
-      return flags & 0x3f;
-    }
+    { return {}; }
 
     /**
      * Jemalloc's *allocx APIs use bit 6 to indicate whether memory should be
      * zeroed.
      */
     constexpr bool should_zero()
-    {
-      return (flags & 0x40) == 0x40;
-    }
+    { return {}; }
 
     /**
      * Jemalloc's *allocm APIs use bit 7 to indicate whether reallocation may
      * move.  This is ignored by the `*allocx` functions.
      */
     constexpr bool may_not_move()
-    {
-      return (flags & 0x80) == 0x80;
-    }
+    { return {}; }
 
     size_t aligned_size(size_t size)
-    {
-      return ::aligned_size(bits::one_at_bit<size_t>(log2align()), size);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
   };
 
   /**
@@ -89,12 +81,12 @@ extern "C"
   // various events.  They are currently unused, though we may wish to reset
   // statistics on fork if built with statistics.
 
-  SNMALLOC_EXPORT SNMALLOC_USED_FUNCTION inline void _malloc_prefork(void) {}
+  SNMALLOC_EXPORT SNMALLOC_USED_FUNCTION inline void _malloc_prefork(void) { __builtin_trap() /* STUB: not implemented */; }
 
-  SNMALLOC_EXPORT SNMALLOC_USED_FUNCTION inline void _malloc_postfork(void) {}
+  SNMALLOC_EXPORT SNMALLOC_USED_FUNCTION inline void _malloc_postfork(void) { __builtin_trap() /* STUB: not implemented */; }
 
   SNMALLOC_EXPORT SNMALLOC_USED_FUNCTION inline void _malloc_first_thread(void)
-  {}
+  { __builtin_trap() /* STUB: not implemented */; }
 
   /**
    * Jemalloc API provides a way of avoiding name lookup when calling
@@ -361,27 +353,12 @@ extern "C"
   // pool and return it.
 
   void* __je_bootstrap_malloc(size_t size)
-  {
-    return get_scoped_allocator()->alloc(size);
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   void* __je_bootstrap_calloc(size_t nmemb, size_t size)
-  {
-    bool overflow = false;
-    size_t sz = bits::umul(size, nmemb, overflow);
-    if (overflow)
-    {
-      errno = ENOMEM;
-      return nullptr;
-    }
-    // Include size 0 in the first sizeclass.
-    sz = ((sz - 1) >> (bits::BITS - 1)) + sz;
-    return get_scoped_allocator()->alloc<Zero>(sz);
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   void __je_bootstrap_free(void* ptr)
-  {
-    get_scoped_allocator()->dealloc(ptr);
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 #endif
 }
